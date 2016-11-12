@@ -11,3 +11,17 @@ These are some of the aims of the rewrite:
 ## Transaction support
 *rxjava-jdbc* supported transactions but relied on synchronous processing and `ThreadLocal`s to hold context. This meant that a bunch of operators could not be applied within the stream for fear of stuffing up access to the `ThreadLocal`. The rewrite will provide support for using Transactions across asynchronous boundaries at the expense of a slightly more verbose api.
 
+###Example
+
+```java
+    db.transacted()
+      .select("select name from person where score > 1")
+      .getAs(String.class) // Flowable<Tx<String>>
+      .flatMap(tx -> 
+          db.in(tx)
+            .select("select name, score from person where name=:name")
+            .getAs(Double.class, String.class)
+            .doOnNext(
+              tx.doOnNext(tuple -> System.out.println(tuple)))
+       ).subscribe();
+```
