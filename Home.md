@@ -12,16 +12,24 @@ These are some of the aims of the rewrite:
 *rxjava-jdbc* supported transactions but relied on synchronous processing and `ThreadLocal`s to hold context. This meant that a bunch of operators could not be applied within the stream for fear of stuffing up access to the `ThreadLocal`. The rewrite will provide support for using Transactions across asynchronous boundaries at the expense of a slightly more verbose api.
 
 ###Example
-
+Across asynchronous boundaries we need to pass a `Tx` object. A select may not return any results but we still may want to have access to the transaction so we can for instance do another call within the same transaction. `Tx` contains an atomic counter so we know when we can finalize the transaction with commit or rollback.
 ```java
+    // use a new transaction for the select/update
     db.transacted()
       .select("select name from person where score > 1")
-      .getAs(String.class) // Flowable<Tx<String>>
+      // return the query results as Flowable<Tx<String>>
+      .getAs(String.class)
+      // don't care about valueless Completed Tx<String> emissions
+      .filter(Tx.VALUES_ONLY) 
+      // for each value
       .flatMap(tx -> 
           db.in(tx)
             .select("select name, score from person where name=:name")
             .getAs(Double.class, String.class)
-            .doOnNext(
-              tx.doOnNext(tuple -> System.out.println(tuple)))
+            // not going to pass the transaction on further
+            // so let's make life simple by dealing only with 
+            // the values from the select query
+            .flatMap(Tx.TO_VALUE)
+            .doOnNext(System.out::println)
        ).subscribe();
 ```
