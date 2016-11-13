@@ -17,10 +17,10 @@ Across asynchronous boundaries we need to pass a `Tx` object. A select may not r
     // use a new transaction for the select/update
     db.transacted()
       .select("select name from person where score > 1")
+      // don't care about valueless Completed Tx<String> emissions
+      .valuesOnly()
       // return the query results as Flowable<Tx<String>>
       .getAs(String.class)
-      // don't care about valueless Completed Tx<String> emissions
-      .filter(Tx.VALUES_ONLY) 
       // for each value
       .flatMap(tx -> 
           db.in(tx)
@@ -31,5 +31,9 @@ Across asynchronous boundaries we need to pass a `Tx` object. A select may not r
             // the values from the select query
             .flatMap(Tx.TO_VALUE)
             .doOnNext(System.out::println)
-       ).subscribe();
+            // on termination will decrement Tx counter
+       )
+      // note that on termination will decrement Tx counter
+      // and if 0 will commit/rollback as appropriate 
+      .subscribe();
 ```
