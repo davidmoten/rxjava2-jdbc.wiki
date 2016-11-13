@@ -6,7 +6,13 @@ These are some of the aims of the rewrite:
 * support transactions across asynchronous boundaries
 * support returning generated keys
 * support batching
-* reactive connection pools - connection pools for example c3po or Hikari provide *blocking* semaphore access to groups of connections. Blocking for access to jdbc `Connection` objects is not in keeping with reactive style so an rx connection pool is proposed (draft already written, tests required).
+* reactive connection pools - connection pools for example c3po or Hikari provide *blocking* semaphore access to database connections. We can make management of our threads and connections more efficient by using a non-blocking reactive pool of connections (draft already written, tests required).
+
+## Reactive pool
+To achieve a reactive pool of objects:
+* when an object becomes available for use all registered consumers race (non-blocking) to allocate the object to themselves. If a consuming stream wins the race then the object is emitted for processing through the reactive stream associated with the consumer.
+* when an object is released, the object will be emitted to the winning consumer on the same thread that the release occurred on.
+* a health check may be run on an object before being raced on 
 
 ## Transaction support
 *rxjava-jdbc* supported transactions but relied on synchronous processing and `ThreadLocal`s to hold context. This meant that a bunch of operators could not be applied within the stream for fear of stuffing up access to the `ThreadLocal`. The rewrite will provide support for using Transactions across asynchronous boundaries at the expense of a slightly more verbose api.
