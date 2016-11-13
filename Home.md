@@ -1,7 +1,7 @@
 #rxjava-jdbc rewrite for RxJava 2
 These are some of the aims of the rewrite:
 
-* leverage RxJava 2 features including more explicit types (Completable, Single, Maybe, Flowable, Observable), new creation methods, better performance, improved API.
+* leverage RxJava 2 features including stronger type system (`Completable`, `Single`, `Maybe`, `Flowable`, `Observable`), new creation methods, better performance, improved API.
 * aim support at `Flowable` because backpressure can be applied in database interactions (for example result set paging)
 * support transactions across asynchronous boundaries
 * support returning generated keys
@@ -55,3 +55,5 @@ Example usage:
       // and if 0 will commit/rollback as appropriate 
       .subscribe();
 ```
+
+Please add your comments/requests to this wiki page to aid development of new API!
