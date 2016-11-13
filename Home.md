@@ -33,7 +33,7 @@ Example usage:
     db.transacted()
       .select("select name from person where score > 1")
       // don't care about valueless Completed Tx<String> emissions
-      .hasValue()
+      .hasValueOnly()
       // return the query results as Flowable<Tx<String>>
       .getAs(String.class)
       // for each value
