@@ -22,7 +22,7 @@ public interface Tx<T> {
    void commit();
    void rollback();
 }
-``
+```
 Example usage:
 ```java
     // use a new transaction for the select/update
