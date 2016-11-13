@@ -41,7 +41,7 @@ Example usage:
           db.in(tx)
             .select("select name, score from person where name=:name")
             .param("name", tx.value())
-            .getAs(Double.class, String.class)
+            .getAs(String.class, Number.class)
             // not going to pass the transaction on further
             // so let's make life simple by dealing only with 
             // the values from the select query
