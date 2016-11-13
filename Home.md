@@ -32,7 +32,7 @@ Example usage:
     // use a new transaction for the select/update
     db.transacted()
       .select("select name from person where score > 1")
-      // don't care about valueless Completed Tx<String> emissions
+      // filter out valueless terminal Tx<String> emissions
       .valuesOnly()
       // return the query results as Flowable<Tx<String>>
       .getAs(String.class)
