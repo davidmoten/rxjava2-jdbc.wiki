@@ -22,6 +22,7 @@ public interface Tx<T> {
    boolean isError();
    T value();
    Throwable throwable();
+   Connection connection();
    void commit();
    void rollback();
 }
