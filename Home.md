@@ -42,7 +42,7 @@ Example usage:
       .flatMap(tx -> 
           db.in(tx)
             .select("select name, score from person where name=:name")
-            .param("name", tx.value())
+            .parameter("name", tx.value())
             .getAs(String.class, Number.class)
             // not going to pass the transaction on further
             // so let's make life simple by dealing only with 
