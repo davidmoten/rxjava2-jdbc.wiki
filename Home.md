@@ -39,8 +39,6 @@ Example usage:
       // for each value
       .flatMap(tx -> 
           db.in(tx)
-            //cross an asynchronous boundary
-            .delaySubscription(5, TimeUnit.SECONDS)
             .select("select name, score from person where name=:name")
             .param("name", tx.value())
             .getAs(Double.class, String.class)
@@ -50,6 +48,8 @@ Example usage:
             .flatMap(Tx.TO_VALUE)
             .doOnNext(System.out::println)
             // on termination will decrement Tx counter
+            // cross an asynchronous boundary at subscribe time!
+            .subscribeOn(Schedulers.io())
        )
       // note that on termination will decrement Tx counter
       // and if 0 will commit/rollback as appropriate 
