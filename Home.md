@@ -13,6 +13,17 @@ These are some of the aims of the rewrite:
 
 ###Example
 Across asynchronous boundaries we need to pass a `Tx` object. A select may not return any results but we still may want to have access to the transaction so we can for instance do another call within the same transaction. `Tx` contains an atomic counter so we know when we can finalize the transaction with commit or rollback.
+
+`Tx`:
+```java
+public interface Tx<T> {
+   boolean isValue();
+   T value();
+   void commit();
+   void rollback();
+}
+``
+Example usage:
 ```java
     // use a new transaction for the select/update
     db.transacted()
