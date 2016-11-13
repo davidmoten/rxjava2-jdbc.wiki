@@ -33,12 +33,14 @@ Example usage:
     db.transacted()
       .select("select name from person where score > 1")
       // don't care about valueless Completed Tx<String> emissions
-      .hasValueOnly()
+      .valuesOnly()
       // return the query results as Flowable<Tx<String>>
       .getAs(String.class)
       // for each value
       .flatMap(tx -> 
           db.in(tx)
+            //cross an asynchronous boundary
+            .delaySubscription(5, TimeUnit.SECONDS)
             .select("select name, score from person where name=:name")
             .param("name", tx.value())
             .getAs(Double.class, String.class)
