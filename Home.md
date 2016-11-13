@@ -17,8 +17,11 @@ Across asynchronous boundaries we need to pass a `Tx` object. A select may not r
 `Tx`:
 ```java
 public interface Tx<T> {
-   boolean isValue();
+   boolean isOnNext();
+   boolean isComplete();
+   boolean isError();
    T value();
+   Throwable throwable();
    void commit();
    void rollback();
 }
