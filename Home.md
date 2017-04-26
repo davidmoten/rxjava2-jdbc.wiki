@@ -1,4 +1,4 @@
-#rxjava-jdbc rewrite for RxJava 2
+# rxjava-jdbc rewrite for RxJava 2
 These are some of the aims of the rewrite:
 
 * leverage RxJava 2 features including stronger type system (`Completable`, `Single`, `Maybe`, `Flowable`, `Observable`), new creation methods, better performance, improved API.
@@ -9,11 +9,11 @@ These are some of the aims of the rewrite:
 * reactive connection pools - connection pools for example c3po or Hikari provide *blocking* semaphore access to database connections. We can make management of our threads and connections more efficient by using a non-blocking reactive pool of connections (draft already written, tests required)
 * support CallableStatement  and cursors.
 
-#API ideas
+# API ideas
 ## Transaction support
 *rxjava-jdbc* supported transactions but relied on synchronous processing and `ThreadLocal`s to hold context. This meant that a bunch of operators could not be applied within the stream for fear of stuffing up access to the `ThreadLocal`. The rewrite will provide support for using Transactions across asynchronous boundaries at the expense of a slightly more verbose api.
 
-###Example
+### Example
 Across asynchronous boundaries we need to pass a `Tx` object. A select may not return any results but we still may want to have access to the transaction so we can for instance do another call within the same transaction. `Tx` contains an atomic counter so we know when we can finalize the transaction with commit or rollback.
 
 `Tx` is like a `Notification` object:
