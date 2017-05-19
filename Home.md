@@ -8,6 +8,8 @@ These are some of the aims of the rewrite:
 * support batching
 * reactive connection pools - connection pools for example c3po or Hikari provide *blocking* semaphore access to database connections. We can make management of our threads and connections more efficient by using a non-blocking reactive pool of connections (draft already written, tests required)
 * support CallableStatement  and cursors.
+* improve error handling (throw meaningful error messages rather than NPE or whatever)
+* add `Database.test()` method to enable easier play/testing with the library
 
 # API ideas
 ## Transaction support
