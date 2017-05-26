@@ -29,6 +29,7 @@ public interface Tx<T> {
    Connection connection();
    void commit();
    void rollback();
+   SelectBuilder select(String sql);
 }
 ```
 Example usage:
@@ -42,7 +43,7 @@ Example usage:
       .getAs(String.class)
       // for each value
       .flatMap(tx -> 
-          db.in(tx)
+          tx
             .select("select name, score from person where name=:name")
             .parameter("name", tx.value())
             .getAs(String.class, Number.class)
