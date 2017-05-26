@@ -43,8 +43,7 @@ Example usage:
       .getAs(String.class)
       // for each value
       .flatMap(tx -> 
-          tx
-            .select("select name, score from person where name=:name")
+          tx.select("select name, score from person where name=:name")
             .parameter("name", tx.value())
             .getAs(String.class, Number.class)
             // not going to pass the transaction on further
